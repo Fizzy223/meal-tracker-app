@@ -25,5 +25,6 @@ const styles = StyleSheet.create({
     opacity: 0.5,
     color: colors.secondaryText,
     marginLeft: 12,
+    paddingBottom: 10,
   },
 });

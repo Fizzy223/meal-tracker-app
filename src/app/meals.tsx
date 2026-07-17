@@ -1,10 +1,22 @@
-import { globalStyles } from "@/styles/globalStyles";
-import { ScrollView, Text } from "react-native";
+import { colors } from "@/styles/globalStyles";
+import { ScrollView, StyleSheet, Text } from "react-native";
 
 export default function MealsScreen() {
   return (
-    <ScrollView style={globalStyles.container}>
-      <Text style={globalStyles.title}>All Meals</Text>
+    <ScrollView style={styles.mealsContainer}>
+      <Text style={styles.mealsTitle}>All Meals</Text>
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  mealsContainer: {
+    backgroundColor: colors.background,
+  },
+  mealsTitle: {
+    fontSize: 25,
+    fontWeight: "bold",
+    padding: 20,
+    color: colors.text,
+  },
+});
