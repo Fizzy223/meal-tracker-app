@@ -1,5 +1,6 @@
 import { addMeal } from "@/src/storage/meals";
 import { colors, globalStyles } from "@/styles/globalStyles";
+import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -37,6 +38,8 @@ const AddMealScreen = () => {
     setProtein("");
     setCarbs("");
     setFat("");
+
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
     Alert.alert("Success", "New Meal Added");
 

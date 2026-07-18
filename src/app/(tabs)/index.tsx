@@ -1,6 +1,7 @@
 import HomeHeader from "@/src/components/HomeHeader";
 import MealGrid from "@/src/components/MealGrid";
 import RecentMeals from "@/src/components/RecentMeals";
+import ShareButton from "@/src/components/ShareButton";
 import { getMeals, Meal } from "@/src/storage/meals";
 import { colors } from "@/styles/globalStyles";
 import { useFocusEffect } from "expo-router";
@@ -27,6 +28,7 @@ export default function Homescreen() {
       <HomeHeader />
       <MealGrid meals={meals} />
       <RecentMeals meals={meals} onDelete={loadMeals} />
+      <ShareButton meals={meals} />
     </ScrollView>
   );
 }
