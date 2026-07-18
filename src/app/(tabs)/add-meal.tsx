@@ -1,5 +1,5 @@
 import { addMeal } from "@/src/storage/meals";
-import { colors, globalStyles } from "@/styles/globalStyles";
+import { colors, globalStyles } from "@/src/styles/globalStyles";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import React, { useState } from "react";

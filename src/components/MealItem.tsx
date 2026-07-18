@@ -1,4 +1,4 @@
-import { colors } from "@/styles/globalStyles";
+import { colors } from "@/src/styles/globalStyles";
 import * as Haptics from "expo-haptics";
 import { Alert, StyleSheet, Text, TouchableOpacity } from "react-native";
 import { deleteMeal } from "../storage/meals";

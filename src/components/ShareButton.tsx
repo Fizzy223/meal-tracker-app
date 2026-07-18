@@ -1,5 +1,5 @@
 import { Meal } from "@/src/storage/meals";
-import { colors } from "@/styles/globalStyles";
+import { colors } from "@/src/styles/globalStyles";
 import { Ionicons } from "@expo/vector-icons";
 import { Share, TouchableOpacity } from "react-native";
 

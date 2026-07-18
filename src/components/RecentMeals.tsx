@@ -1,5 +1,5 @@
 import { Meal } from "@/src/storage/meals";
-import { globalStyles } from "@/styles/globalStyles";
+import { globalStyles } from "@/src/styles/globalStyles";
 import { Text, View } from "react-native";
 import MealItem from "./MealItem";
 

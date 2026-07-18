@@ -1,4 +1,4 @@
-import { colors } from "@/styles/globalStyles";
+import { colors } from "@/src/styles/globalStyles";
 import { StyleSheet, Text, View } from "react-native";
 
 type MealCardProps = {

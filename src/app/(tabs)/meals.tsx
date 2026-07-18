@@ -1,6 +1,6 @@
 import MealItem from "@/src/components/MealItem";
 import { clearAllMeals, getMeals, Meal } from "@/src/storage/meals";
-import { colors, globalStyles } from "@/styles/globalStyles";
+import { colors, globalStyles } from "@/src/styles/globalStyles";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import {

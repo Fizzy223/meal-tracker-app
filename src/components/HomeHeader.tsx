@@ -1,4 +1,4 @@
-import { colors, globalStyles } from "@/styles/globalStyles";
+import { colors, globalStyles } from "@/src/styles/globalStyles";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 

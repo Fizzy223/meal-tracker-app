@@ -1,4 +1,4 @@
-import { colors } from "@/styles/globalStyles";
+import { colors } from "@/src/styles/globalStyles";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
