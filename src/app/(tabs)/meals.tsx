@@ -1,10 +1,45 @@
-import { colors } from "@/styles/globalStyles";
-import { ScrollView, StyleSheet, Text } from "react-native";
+import MealItem from "@/src/components/MealItem";
+import { getMeals, Meal } from "@/src/storage/meals";
+import { colors, globalStyles } from "@/styles/globalStyles";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function MealsScreen() {
+  const [meals, setMeals] = useState<Meal[]>([]);
+
+  const loadMeals = async () => {
+    const data = await getMeals();
+    setMeals(data);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      loadMeals();
+    }, []),
+  );
+
   return (
     <ScrollView style={styles.mealsContainer}>
       <Text style={styles.mealsTitle}>All Meals</Text>
+      <View style={{ marginTop: 30 }}>
+        {meals.length === 0 ? (
+          <Text style={globalStyles.title}>No meals logged in yet.</Text>
+        ) : (
+          meals.map((meal) => (
+            <MealItem
+              key={meal.id}
+              id={meal.id}
+              name={meal.name}
+              calories={meal.calories}
+              protein={meal.protein}
+              carbs={meal.carbs}
+              fat={meal.fat}
+              onDelete={loadMeals}
+            />
+          ))
+        )}
+      </View>
     </ScrollView>
   );
 }
