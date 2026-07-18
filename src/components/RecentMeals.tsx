@@ -1,26 +1,32 @@
+import { Meal } from "@/src/storage/meals";
 import { globalStyles } from "@/styles/globalStyles";
 import { Text, View } from "react-native";
 import MealItem from "./MealItem";
 
-export default function RecentMeals() {
-  return (
-    <View style={{ marginTop: 30, padding: 30 }}>
-      <Text style={globalStyles.title}>Recent Meals</Text>
-      <MealItem
-        name="Bacon Egg & Cheese"
-        calories={540}
-        protein={45}
-        carbs={50}
-        fat={12}
-      />
+type RecentMealsProps = {
+  meals?: Meal[];
+};
 
-      <MealItem
-        name="Mac & Cheese"
-        calories={1200}
-        protein={60}
-        carbs={80}
-        fat={20}
-      />
+export default function RecentMeals({ meals = [] }: RecentMealsProps) {
+  return (
+    <View style={{ marginTop: 30 }}>
+      <Text style={globalStyles.title}>Recent Meals</Text>
+      {meals.length === 0 ? (
+        <Text>No meals logged yet.</Text>
+      ) : (
+        meals
+          .slice(0, 5)
+          .map((meal) => (
+            <MealItem
+              key={meal.id}
+              name={meal.name}
+              calories={meal.calories}
+              protein={meal.protein}
+              carbs={meal.carbs}
+              fat={meal.fat}
+            />
+          ))
+      )}
     </View>
   );
 }

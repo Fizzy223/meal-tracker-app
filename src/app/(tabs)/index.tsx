@@ -1,15 +1,32 @@
 import HomeHeader from "@/src/components/HomeHeader";
 import MealGrid from "@/src/components/MealGrid";
 import RecentMeals from "@/src/components/RecentMeals";
+import { getMeals, Meal } from "@/src/storage/meals";
 import { colors } from "@/styles/globalStyles";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 
 export default function Homescreen() {
+  const [meals, setMeals] = useState<Meal[]>([]);
+
+  const loadMeals = async () => {
+    const data = await getMeals();
+    setMeals(data);
+    console.log("Loaded meals: ", data);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      loadMeals();
+    }, []),
+  );
+
   return (
     <ScrollView style={styles.homeContainer}>
       <HomeHeader />
       <MealGrid />
-      <RecentMeals />
+      <RecentMeals meals={meals} />
     </ScrollView>
   );
 }
