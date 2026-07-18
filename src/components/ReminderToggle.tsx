@@ -51,10 +51,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: 30,
+    marginTop: 10,
+    paddingHorizontal: 20,
   },
   label: {
-    color: colors.text,
+    color: colors.secondaryText,
     fontSize: 16,
   },
 });

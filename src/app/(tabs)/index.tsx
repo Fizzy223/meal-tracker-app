@@ -27,7 +27,7 @@ export default function Homescreen() {
     <ScrollView style={styles.homeContainer}>
       <HomeHeader />
       <MealGrid meals={meals} />
-      {Platform.OS == "android" && <ReminderToggle />}
+      {Platform.OS === "android" && <ReminderToggle />}
       <RecentMeals meals={meals} onDelete={loadMeals} />
       <ShareButton meals={meals} />
     </ScrollView>

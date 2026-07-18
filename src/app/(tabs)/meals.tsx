@@ -1,6 +1,6 @@
 import MealItem from "@/src/components/MealItem";
 import { clearAllMeals, getMeals, Meal } from "@/src/storage/meals";
-import { colors, globalStyles } from "@/src/styles/globalStyles";
+import { colors } from "@/src/styles/globalStyles";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import {
@@ -21,7 +21,7 @@ export default function MealsScreen() {
 
   const handleClearAll = async () => {
     await clearAllMeals();
-    loadMeals;
+    loadMeals();
   };
 
   useFocusEffect(
@@ -38,7 +38,7 @@ export default function MealsScreen() {
       </TouchableOpacity>
       <View style={{ marginTop: 30 }}>
         {meals.length === 0 ? (
-          <Text style={globalStyles.title}>No meals logged in yet.</Text>
+          <Text style={styles.mealsEmpty}>No meals logged in yet.</Text>
         ) : (
           meals.map((meal) => (
             <MealItem
@@ -61,6 +61,8 @@ export default function MealsScreen() {
 const styles = StyleSheet.create({
   mealsContainer: {
     backgroundColor: colors.background,
+    paddingVertical: 20,
+    paddingHorizontal: 10,
   },
   mealsTitle: {
     fontSize: 25,
@@ -71,5 +73,12 @@ const styles = StyleSheet.create({
   clearButton: {
     color: "red",
     fontSize: 16,
+    margin: "auto",
+  },
+  mealsEmpty: {
+    fontSize: 20,
+    fontWeight: "bold",
+    margin: "auto",
+    color: colors.text,
   },
 });

@@ -25,8 +25,11 @@ export default function ShareButton({ meals }: ShareButtonProps) {
   };
 
   return (
-    <TouchableOpacity onPress={handleShare}>
-      <Ionicons name="share-outline" size={24} color={colors.text} />
+    <TouchableOpacity
+      onPress={handleShare}
+      style={{ marginHorizontal: "auto" }}
+    >
+      <Ionicons name="share-outline" size={36} color={colors.secondaryText} />
     </TouchableOpacity>
   );
 }

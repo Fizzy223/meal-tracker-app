@@ -109,6 +109,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     fontSize: 16,
     marginTop: 16,
+    width: "100%",
   },
   row: {
     flexDirection: "row",
@@ -129,7 +130,7 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   buttonText: {
-    color: colors.background,
+    color: colors.secondaryText,
     fontSize: 16,
     fontWeight: "bold",
   },
