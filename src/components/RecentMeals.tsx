@@ -9,7 +9,7 @@ type RecentMealsProps = {
 
 export default function RecentMeals({ meals = [] }: RecentMealsProps) {
   return (
-    <View style={{ marginTop: 30 }}>
+    <View style={{ marginTop: 10, padding: 25 }}>
       <Text style={globalStyles.title}>Recent Meals</Text>
       {meals.length === 0 ? (
         <Text>No meals logged yet.</Text>

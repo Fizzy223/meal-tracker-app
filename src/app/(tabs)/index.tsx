@@ -25,7 +25,7 @@ export default function Homescreen() {
   return (
     <ScrollView style={styles.homeContainer}>
       <HomeHeader />
-      <MealGrid />
+      <MealGrid meals={meals} />
       <RecentMeals meals={meals} />
     </ScrollView>
   );

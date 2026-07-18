@@ -1,3 +1,4 @@
+import { colors } from "@/styles/globalStyles";
 import { StyleSheet, Text, View } from "react-native";
 
 type MealItemProps = {
@@ -27,7 +28,7 @@ export default function MealItem({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#16213e",
+    backgroundColor: colors.text,
     borderRadius: 10,
     padding: 16,
     marginBottom: 10,
@@ -35,11 +36,12 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#ffffff",
+    color: colors.secondaryText,
   },
   macros: {
     fontSize: 13,
-    color: "#a0a0b0",
+    color: colors.secondaryText,
     marginTop: 4,
+    opacity: 0.7,
   },
 });
