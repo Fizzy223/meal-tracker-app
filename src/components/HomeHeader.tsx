@@ -10,7 +10,7 @@ const HomeHeader = () => {
   });
 
   return (
-    <View style={globalStyles.container}>
+    <View style={globalStyles.headerContainer}>
       <Text style={globalStyles.title}>Bubble</Text>
       <Text style={styles.dateText}>{currentDate}</Text>
     </View>

@@ -8,11 +8,17 @@ export const colors = {
 };
 
 export const globalStyles = StyleSheet.create({
-  container: {
+  headerContainer: {
     flexGrow: 1,
     backgroundColor: colors.header,
     paddingTop: 50,
     paddingHorizontal: 20,
+  },
+  container: {
+    backgroundColor: colors.background,
+    padding: 20,
+    flexGrow: 1,
+    alignItems: "center",
   },
   title: {
     fontSize: 32,

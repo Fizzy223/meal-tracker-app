@@ -1,30 +1,20 @@
+import HomeHeader from "@/src/components/HomeHeader";
 import { colors } from "@/styles/globalStyles";
 import { Link } from "expo-router";
 import { ScrollView, StyleSheet } from "react-native";
-import HomeHeader from "../components/HomeHeader";
 
 export default function Homescreen() {
   return (
     <ScrollView style={styles.homeContainer}>
       <HomeHeader />
       <Link
-        href="/meals"
+        href="/add-meal"
         style={{
           fontSize: 18,
           color: colors.secondaryText,
         }}
       >
-        Go to Meals
-      </Link>
-
-      <Link
-        href="/addMeals"
-        style={{
-          fontSize: 18,
-          color: colors.secondaryText,
-        }}
-      >
-        Go to Add-Meals
+        Go to Add Meal
       </Link>
     </ScrollView>
   );
