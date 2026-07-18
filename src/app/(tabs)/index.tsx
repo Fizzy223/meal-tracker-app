@@ -26,7 +26,7 @@ export default function Homescreen() {
     <ScrollView style={styles.homeContainer}>
       <HomeHeader />
       <MealGrid meals={meals} />
-      <RecentMeals meals={meals} />
+      <RecentMeals meals={meals} onDelete={loadMeals} />
     </ScrollView>
   );
 }

@@ -63,7 +63,7 @@ const AddMealScreen = () => {
         onChangeText={setCalories}
       />
 
-      <View>
+      <View style={styles.row}>
         <TextInput
           style={(styles.input, styles.rowInput)}
           placeholder="Protein (g)"
@@ -113,6 +113,10 @@ const styles = StyleSheet.create({
   },
   rowInput: {
     flex: 1,
+    backgroundColor: colors.text,
+    padding: 20,
+    marginTop: 20,
+    borderRadius: 20,
   },
   button: {
     backgroundColor: colors.text,
