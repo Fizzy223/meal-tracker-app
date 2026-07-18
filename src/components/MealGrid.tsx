@@ -17,5 +17,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 12,
+    paddingLeft: 30,
+    paddingTop: 20,
   },
 });

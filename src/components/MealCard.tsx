@@ -1,3 +1,4 @@
+import { colors } from "@/styles/globalStyles";
 import { StyleSheet, Text, View } from "react-native";
 
 type MealCardProps = {
@@ -12,14 +13,14 @@ export default function MealCard({ label, value, goal, color }: MealCardProps) {
     <View style={[styles.card, { borderLeftColor: color }]}>
       <Text style={styles.label}>{label}</Text>
       <Text style={styles.value}>{value}</Text>
-      <Text style={styles.goal}>{goal}</Text>
+      <Text style={styles.goal}>/ {goal}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#16213e",
+    backgroundColor: colors.text,
     borderRadius: 12,
     padding: 16,
     width: "47%",
@@ -27,7 +28,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    color: "#a0a0b0",
+    color: colors.secondaryText,
   },
   value: {
     fontSize: 28,
@@ -37,7 +38,7 @@ const styles = StyleSheet.create({
   },
   goal: {
     fontSize: 14,
-    color: "#a0a0b0",
+    color: colors.secondaryText,
     marginTop: 2,
   },
 });
