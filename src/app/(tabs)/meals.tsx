@@ -1,9 +1,15 @@
 import MealItem from "@/src/components/MealItem";
-import { getMeals, Meal } from "@/src/storage/meals";
+import { clearAllMeals, getMeals, Meal } from "@/src/storage/meals";
 import { colors, globalStyles } from "@/styles/globalStyles";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function MealsScreen() {
   const [meals, setMeals] = useState<Meal[]>([]);
@@ -11,6 +17,11 @@ export default function MealsScreen() {
   const loadMeals = async () => {
     const data = await getMeals();
     setMeals(data);
+  };
+
+  const handleClearAll = async () => {
+    await clearAllMeals();
+    loadMeals;
   };
 
   useFocusEffect(
@@ -22,6 +33,9 @@ export default function MealsScreen() {
   return (
     <ScrollView style={styles.mealsContainer}>
       <Text style={styles.mealsTitle}>All Meals</Text>
+      <TouchableOpacity onPress={handleClearAll}>
+        <Text style={styles.clearButton}>Clear All</Text>
+      </TouchableOpacity>
       <View style={{ marginTop: 30 }}>
         {meals.length === 0 ? (
           <Text style={globalStyles.title}>No meals logged in yet.</Text>
@@ -53,5 +67,9 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     padding: 20,
     color: colors.text,
+  },
+  clearButton: {
+    color: "red",
+    fontSize: 16,
   },
 });
